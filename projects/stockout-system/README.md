@@ -1,10 +1,13 @@
-# Stockout Risk Prediction & Inventory Decision Support
+# Stockout Risk Prediction & Inventory Decision Support System
 
-Academic machine-learning project focused on estimating stockout risk from inventory and demand-related data and presenting decision-support information.
+Academic project brief: predict stockout risk from inventory and demand-related data, with **Random Forest** selected as the intended algorithm.
 
-- Selected algorithm: Random Forest.
-- Supplied dataset: 5,000 records and 9 columns; target field: `Stockout`.
-- Intended application: Streamlit dashboard.
-- Existing related GitHub repository: https://github.com/umar6976056-5422/Inventory-management-
+## Supplied dataset
+- 5,000 records
+- 9 columns
+- Target field: `Stockout`
 
-The dataset and model outputs should be described using the actual project implementation; do not treat the repository's interface alone as proof of model performance.
+## Important repository distinction
+The public repository [Inventory-management-](https://github.com/umar6976056-5422/Inventory-management-) is a related inventory decision-support interface. Its current `index.html` describes a **Logistic Regression ML baseline** and a 7-day lead-time simulation. It is therefore linked only as a related interface, not represented as the Random Forest implementation for this project.
+
+The full Random Forest training/application source has not yet been published as a separate repository. This README records the supplied project brief and dataset details without claiming unverified model results.
