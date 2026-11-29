@@ -66,3 +66,32 @@ if(!reduceMotion&&'IntersectionObserver' in window){
     observer.observe(el);
   });
 }
+
+
+// Lightweight rotating role text + subtle pointer tilt for project cards.
+const roleNode=document.querySelector('.typed-role');
+if(roleNode&&!reduceMotion){
+  const roles=['Data & Finance Enthusiast','Machine Learning Learner','Python & Analytics Explorer','Mathematics Student'];
+  let roleIndex=0,charIndex=roles[0].length,deleting=true;
+  const tick=()=>{
+    const word=roles[roleIndex];
+    if(deleting){charIndex--;roleNode.textContent=word.slice(0,Math.max(0,charIndex));}
+    else{charIndex++;roleNode.textContent=word.slice(0,charIndex);}
+    let delay=deleting?38:72;
+    if(!deleting&&charIndex===word.length){deleting=true;delay=1500;}
+    else if(deleting&&charIndex===0){deleting=false;roleIndex=(roleIndex+1)%roles.length;delay=300;}
+    window.setTimeout(tick,delay);
+  };
+  window.setTimeout(tick,1300);
+}
+if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.project-card').forEach(card=>{
+    card.addEventListener('pointermove',event=>{
+      const rect=card.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-7px)';
+    });
+    card.addEventListener('pointerleave',()=>{card.style.transform='';});
+  });
+}
